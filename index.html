@@ -288,7 +288,7 @@ h1,h2,h3,h4{ font-family:var(--font-display); font-weight:600; line-height:1.1; 
   min-height:44px;
 }
 .nav-logo-img{
-  height:38px;
+  height:34px; width:auto;
   width:auto;
   display:block;
 }
@@ -1169,6 +1169,42 @@ footer{
   .scroll-indicator .line{ animation:none; }
   *{ transition-duration:.01ms !important; animation-duration:.01ms !important; }
 }
+
+/* ---- logo: white in dark mode, black in light mode (no box) ---- */
+.nav-logo-light, .footer-logo-light{ display:none; }
+[data-theme="light"] .nav-logo-dark, [data-theme="light"] .footer-logo-dark{ display:none; }
+[data-theme="light"] .nav-logo-light, [data-theme="light"] .footer-logo-light{ display:block; }
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]) .nav-logo-dark, :root:not([data-theme="dark"]) .footer-logo-dark{ display:none; }
+  :root:not([data-theme="dark"]) .nav-logo-light, :root:not([data-theme="dark"]) .footer-logo-light{ display:block; }
+}
+/* ---- pull-cord theme switch ---- */
+.cord{ position:relative; width:26px; height:64px; cursor:pointer; display:flex; flex-direction:column; align-items:center; outline:none; }
+.cord-line{ width:2px; height:34px; background:var(--muted); transform-origin:top center; transition:height .2s var(--ease); }
+.cord-pull{ width:16px; height:16px; border-radius:50%; background:var(--red); margin-top:-1px; box-shadow:0 4px 10px rgba(225,6,0,.35); transition:transform .25s cubic-bezier(.3,1.6,.5,1); }
+.cord:hover .cord-pull{ transform:translateY(3px); }
+.cord:active .cord-pull, .cord.pulled .cord-pull{ transform:translateY(12px); }
+.cord:active .cord-line, .cord.pulled .cord-line{ height:44px; }
+.cord:focus-visible{ outline:2px solid var(--red); outline-offset:6px; border-radius:6px; }
+@media (max-width:860px){ .cord{ height:52px; } .cord-pull{ width:14px; height:14px; } }
+@media (prefers-reduced-motion: reduce){ .cord-pull, .cord-line{ transition:none !important; } }
+
+/* ---- merch + Paint Quote Kenya ---- */
+.merch-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border); border:1px solid var(--border); }
+.merch-card{ background:var(--bg2); padding:24px; display:flex; flex-direction:column; gap:12px; }
+.merch-art{ aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; background:var(--bg); border:1px solid var(--border); }
+.merch-art img{ width:62%; height:auto; }
+.merch-card h3{ font-size:19px; }
+.merch-card p{ color:var(--muted); font-size:14px; flex:1; }
+.merch-card .btn{ justify-content:center; }
+.merch-card .btn[aria-disabled="true"]{ opacity:.55; pointer-events:none; }
+.merch-note{ margin-top:18px; color:var(--muted); font-size:13px; font-family:var(--font-mono); }
+.app-grid{ display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }
+.phone-row{ display:flex; gap:16px; flex-wrap:wrap; }
+.phone{ width:150px; aspect-ratio:9/19; border:2px solid var(--border-strong); border-radius:24px; background:var(--bg2); display:flex; align-items:center; justify-content:center; color:var(--muted); font-family:var(--font-mono); font-size:11px; text-align:center; padding:12px; }
+.phone img{ width:100%; height:100%; object-fit:cover; border-radius:20px; }
+@media (max-width:860px){ .merch-grid{ grid-template-columns:1fr 1fr; } .app-grid{ grid-template-columns:1fr; } }
+@media (max-width:520px){ .merch-grid{ grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -1180,20 +1216,20 @@ footer{
      ============================================ -->
 <header class="nav" id="siteNav">
   <div class="wrap">
-    <a href="#home" class="nav-logo"><img src="assets/img/logo.f10b5e6d.webp" alt="Hillary Richards" class="nav-logo-img" width="440" height="401" decoding="async"></a>
+    <a href="#home" class="nav-logo"><img src="assets/img/logo-white.webp" alt="Hillary Richards" class="nav-logo-img nav-logo-dark" width="520" height="278"><img src="assets/img/logo-black.webp" alt="" aria-hidden="true" class="nav-logo-img nav-logo-light" width="520" height="278"></a>
     <div class="nav-right">
       <nav class="nav-links" id="navLinks" aria-label="Primary">
         <a href="#home" class="nav-link active" data-section="home">Home</a>
         <a href="#about" class="nav-link" data-section="about">About</a>
         <a href="#services" class="nav-link" data-section="services">Services</a>
         <a href="#work" class="nav-link" data-section="work">Projects</a>
+        <a href="#merch" class="nav-link" data-section="merch">Merch</a>
         <a href="#skills" class="nav-link" data-section="skills">Skills</a>
         <a href="#contact" class="nav-link" data-section="contact">Contact</a>
       </nav>
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light theme">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2 12h2M20 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.5A8.5 8.5 0 1 1 11.5 3a7 7 0 0 0 9.5 9.5z"/></svg>
-      </button>
+      <div class="cord" id="themeCord" role="switch" tabindex="0" aria-checked="false" aria-label="Light mode switch: pull the cord to switch between dark and light">
+        <span class="cord-line"></span><span class="cord-pull"></span>
+      </div>
       <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
         <span></span><span></span><span></span>
       </button>
@@ -1640,6 +1676,65 @@ footer{
 <!-- ============================================
      CONTACT
      ============================================ -->
+<!-- ============================================
+     MERCH (buy on Shopify)
+     ============================================ -->
+<section class="section" id="merch" aria-labelledby="merchTitle">
+  <div class="wrap">
+    <div class="section-head reveal" data-trig>
+      <p class="label">05 / Merch</p>
+      <h2 id="merchTitle">Wear the brand.</h2>
+      <p class="section-lead">Merch made on demand, so each item is printed when you order it. Checkout is handled securely by Shopify.</p>
+    </div>
+    <div class="merch-grid">
+      <article class="merch-card reveal" data-trig>
+        <div class="merch-art"><img src="assets/img/logo-white.webp" alt="" width="520" height="278" loading="lazy"></div>
+        <h3>T-shirts</h3>
+        <p>Tees in black, white and red, with the logo printed on the chest.</p>
+        <a href="#" class="btn btn-primary" data-shop-link aria-disabled="true">Buy on Shopify →</a>
+      </article>
+      <article class="merch-card reveal" data-trig>
+        <div class="merch-art"><img src="assets/img/logo-white.webp" alt="" width="520" height="278" loading="lazy"></div>
+        <h3>Hoodies</h3>
+        <p>Heavier hoodies for everyday wear, with the logo on the front.</p>
+        <a href="#" class="btn btn-primary" data-shop-link aria-disabled="true">Buy on Shopify →</a>
+      </article>
+      <article class="merch-card reveal" data-trig>
+        <div class="merch-art"><img src="assets/img/logo-white.webp" alt="" width="520" height="278" loading="lazy"></div>
+        <h3>Caps</h3>
+        <p>Embroidered caps with the logo on the front.</p>
+        <a href="#" class="btn btn-primary" data-shop-link aria-disabled="true">Buy on Shopify →</a>
+      </article>
+      <article class="merch-card reveal" data-trig>
+        <div class="merch-art"><img src="assets/img/logo-white.webp" alt="" width="520" height="278" loading="lazy"></div>
+        <h3>Stickers and mugs</h3>
+        <p>Stickers and mugs with the logo for everyday use.</p>
+        <a href="#" class="btn btn-primary" data-shop-link aria-disabled="true">Buy on Shopify →</a>
+      </article>
+    </div>
+    <p class="merch-note" id="merchNote">The Shopify buttons turn on once your products are live. Send me your store link and I will switch them on.</p>
+  </div>
+</section>
+
+<!-- ============================================
+     APPS (Paint Quote Kenya)
+     ============================================ -->
+<section class="section" id="apps" aria-labelledby="appsTitle">
+  <div class="wrap app-grid">
+    <div class="reveal" data-trig>
+      <p class="label">06 / Apps I've built</p>
+      <h2 id="appsTitle">PaintQuote Kenya.</h2>
+      <p class="section-lead">A painting quotation calculator that works on your phone. Enter the room sizes and get a clear quote, with a Free and a Pro plan.</p>
+      <p style="margin-top:24px"><a href="https://paintquotekenya.netlify.app" target="_blank" rel="noopener" class="btn btn-primary">Try the app →</a></p>
+    </div>
+    <div class="phone-row reveal" data-trig aria-label="PaintQuote Kenya screenshots">
+      <div class="phone"><img src="assets/img/paintquote-1.webp" alt="PaintQuote Kenya quote screen" loading="lazy" onerror="this.remove()">Screenshot 1</div>
+      <div class="phone"><img src="assets/img/paintquote-2.webp" alt="PaintQuote Kenya results screen" loading="lazy" onerror="this.remove()">Screenshot 2</div>
+      <div class="phone"><img src="assets/img/paintquote-3.webp" alt="PaintQuote Kenya settings screen" loading="lazy" onerror="this.remove()">Screenshot 3</div>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="contact" aria-labelledby="contactTitle">
   <div class="wrap">
     <div class="contact-top reveal" data-trig>
@@ -1717,7 +1812,7 @@ footer{
   <div class="wrap">
     <div class="footer-top">
       <div class="footer-brand">
-        <img src="assets/img/logo.f10b5e6d.webp" alt="Hillary Richards" class="footer-logo-img" width="440" height="401" decoding="async">
+        <img src="assets/img/logo-white.webp" alt="Hillary Richards" class="footer-logo-img footer-logo-dark" width="520" height="278" decoding="async"><img src="assets/img/logo-black.webp" alt="" aria-hidden="true" class="footer-logo-img footer-logo-light" width="520" height="278" decoding="async">
         <p class="footer-name">Hillary Richards</p>
         <p class="footer-title">Web Developer &amp; App Developer</p>
         <p class="footer-also">Also: graphic design · directing &amp; streaming · device screen repair</p>
@@ -1825,7 +1920,10 @@ const SITE_CONFIG = {
   testimonials: [],
   // Real articles only. Add objects like:
   // { title: '...', date: '2026-11-02', summary: '...', url: 'posts/my-article.html' }
-  posts: []
+  posts: [],
+  // Shopify store link for the merch buttons. Paste it here once products are live,
+  // for example 'https://your-store.myshopify.com/collections/all' or your store's own domain.
+  shopUrl: ''
 };
 
 /* ============================================
@@ -2068,7 +2166,7 @@ if(location.hash.indexOf('#project-') === 0){ openCaseStudy(location.hash.slice(
 /* ---- Nav scroll state + scrollspy ---- */
 const nav = document.getElementById('siteNav');
 const navLinks = document.querySelectorAll('.nav-link');
-const sections = ['home','about','services','work','skills','contact'].map(id => document.getElementById(id)).filter(Boolean);
+const sections = ['home','about','services','work','merch','apps','skills','contact'].map(id => document.getElementById(id)).filter(Boolean);
 
 window.addEventListener('scroll', () => {
   nav.classList.toggle('scrolled', window.scrollY > 20);
@@ -2104,7 +2202,7 @@ document.addEventListener('keydown', e => {
 document.querySelectorAll('.call-option').forEach(el => el.addEventListener('click', closeCallFab));
 
 /* ---- Theme toggle: system default + manual override ---- */
-const themeToggle = document.getElementById('themeToggle');
+const themeToggle = document.getElementById('themeCord');
 const rootEl = document.documentElement;
 const lightMQ = window.matchMedia('(prefers-color-scheme: light)');
 function currentTheme(){
@@ -2114,7 +2212,8 @@ function currentTheme(){
 }
 function syncThemeUI(){
   const t = currentTheme();
-  themeToggle.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+  themeToggle.setAttribute('aria-checked', t === 'light' ? 'true' : 'false');
+  themeToggle.classList.toggle('pulled', t === 'light');
   if(rootEl.hasAttribute('data-theme')){
     // manual choice: point the browser-chrome colour at it
     const metas = document.querySelectorAll('meta[name="theme-color"]');
@@ -2131,6 +2230,7 @@ themeToggle.addEventListener('click', () => {
 if(lightMQ.addEventListener){
   lightMQ.addEventListener('change', () => { if(!rootEl.hasAttribute('data-theme')) syncThemeUI(); });
 }
+themeToggle.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); themeToggle.click(); } });
 syncThemeUI();
 
 /* ---- Mobile menu ---- */
@@ -2158,6 +2258,8 @@ mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => 
   document.querySelectorAll('[data-wa-link]').forEach(a => a.setAttribute('href', waHref));
   document.querySelectorAll('[data-tel-link]').forEach(a => a.setAttribute('href', 'tel:' + SITE_CONFIG.phoneNumber));
   document.querySelectorAll('[data-mail-link]').forEach(a => a.setAttribute('href', 'mailto:' + SITE_CONFIG.email));
+  document.querySelectorAll('[data-shop-link]').forEach(a => { if(SITE_CONFIG.shopUrl){ a.setAttribute('href', SITE_CONFIG.shopUrl); a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener'); a.removeAttribute('aria-disabled'); } });
+  if(SITE_CONFIG.shopUrl){ const n = document.getElementById('merchNote'); if(n) n.textContent = 'Checkout is handled securely by Shopify.'; }
 
   // CV buttons stay hidden until the PDF really exists, so there is never a dead link.
   const cvLinks = document.querySelectorAll('.cv-link');
