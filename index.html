@@ -1201,6 +1201,18 @@ footer{
 @media (prefers-reduced-motion: reduce){ .float-call{animation:none} }
 @media (max-width:980px){ .merch-grid{grid-template-columns:repeat(2,1fr)} .app-row{grid-template-columns:1fr;gap:32px} }
 @media (max-width:560px){ .merch-grid{grid-template-columns:1fr} .phones{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px} .phones figure{flex:0 0 72%;scroll-snap-align:start} }
+
+/* ---- v7: one call button that offers Call or WhatsApp ---- */
+[hidden]{display:none !important}
+.float-contact{align-items:flex-end}
+.float-choice{background:var(--bg2);border:1px solid var(--border-strong);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;width:240px;box-shadow:0 18px 40px -12px rgba(0,0,0,.5)}
+.float-title{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:2px 4px}
+.float-opt{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;font-family:var(--font-mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.float-opt-call{background:#4169E1}
+.float-opt-wa{background:#25D366}
+.float-opt:hover{filter:brightness(1.08)}
+.float-btn.float-call{background:#4169E1;color:#fff;border:0;cursor:pointer;font:inherit}
+.float-btn.float-call[aria-expanded="true"]{animation-play-state:paused}
 </style>
 </head>
 <body>
@@ -1861,9 +1873,13 @@ footer{
      chat with the contact ready, and the person taps
      the call icon inside WhatsApp themselves.
      ============================================ -->
-<div class="float-contact">
-  <a class="float-btn float-wa" href="https://wa.me/254100670037?text=Hello%20Hillary%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">WhatsApp</a>
-  <a class="float-btn float-call" href="tel:+254100670037">Call</a>
+<div class="float-contact" id="floatContact">
+  <div class="float-choice" id="floatChoice" hidden>
+    <p class="float-title">How would you like to reach me?</p>
+    <a class="float-opt float-opt-call" href="tel:+254100670037">Call</a>
+    <a class="float-opt float-opt-wa" href="https://wa.me/254100670037?text=Hello%20Hillary%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+  <button type="button" class="float-btn float-call" id="floatBtn" aria-expanded="false" aria-controls="floatChoice">Contact me</button>
 </div>
 
 <!-- ============================================
@@ -2571,6 +2587,18 @@ try {
   function sync(){ btn.setAttribute('aria-label', current()==='dark' ? 'Switch to light theme' : 'Switch to dark theme'); }
   btn.addEventListener('click', function(){ var next = current()==='dark' ? 'light' : 'dark'; root.setAttribute('data-theme', next); try{ localStorage.setItem('theme', next); }catch(e){} sync(); });
   sync();
+})();
+</script>
+<script>
+/* One button: shows a choice of Call or WhatsApp. Closes when you tap outside it or press Escape. */
+(function(){
+  var btn = document.getElementById('floatBtn'), panel = document.getElementById('floatChoice'), wrap = document.getElementById('floatContact');
+  if(!btn || !panel || !wrap) return;
+  function set(open){ panel.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  btn.addEventListener('click', function(e){ e.stopPropagation(); set(panel.hidden); });
+  document.addEventListener('click', function(e){ if(!wrap.contains(e.target)) set(false); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') set(false); });
+  panel.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ set(false); }); });
 })();
 </script>
 </body>
