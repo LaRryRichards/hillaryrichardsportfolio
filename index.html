@@ -19,6 +19,7 @@
 <meta property="og:image" content="https://hillaryrichardportfolio.netlify.app/og-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://hillaryrichardportfolio.netlify.app/og-preview.png">
+<script type="importmap">{"imports":{"three":"./assets/js/three.module.js"}}</script>
 <meta name="theme-color" content="#0F52BA" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#F4F7FC" media="(prefers-color-scheme: light)">
 <link rel="icon" href="assets/img/apple-touch-icon.ba4d1437.png">
@@ -98,7 +99,7 @@ section{padding:112px 0;position:relative}
 .cord-hint{position:absolute;top:262px;left:50%;transform:translateX(-50%);transition:opacity .3s;font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap;pointer-events:none}
 @media (max-width:980px){ .cord-wrap{width:64px;height:200px;right:12px} .cord-hint{top:196px} }
 html,body{overflow-x:clip}
-@media (max-width:600px){ .cord-wrap{display:none} }
+@media (max-width:600px){ .cord-wrap{top:var(--navh);right:10px;width:64px;height:190px;z-index:95} .cord-hint{top:194px;font-size:9px} }
 
 /* ---------- hero ---------- */
 .hero{min-height:100svh;display:flex;align-items:center;padding-top:var(--navh);position:relative;overflow:hidden}
@@ -164,15 +165,18 @@ html,body{overflow-x:clip}
 .prod .desc{color:var(--muted);font-size:14px}
 .prod .row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto}
 .price{font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+.stage{position:relative;cursor:grab}
+.stage .loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;color:var(--muted);text-align:center;padding:12px}
 .merch-note{margin-top:22px;font-family:var(--font-mono);font-size:12px;color:var(--muted);letter-spacing:.04em}
 @media (max-width:900px){ .merch{grid-template-columns:1fr 1fr} }
 @media (max-width:560px){ .merch{grid-template-columns:1fr} }
 
 /* ---------- paint quote ---------- */
 .app{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.phones{display:flex;gap:16px;flex-wrap:wrap;justify-content:flex-start}
-.phone{width:150px;aspect-ratio:9/19;border:2px solid var(--border-strong);border-radius:24px;background:var(--bg2);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-family:var(--font-mono);font-size:11px;color:var(--muted);overflow:hidden}
-.phone img{width:100%;height:100%;object-fit:cover;border-radius:20px}
+.phones{display:flex;gap:20px;flex-wrap:wrap;justify-content:flex-start;align-items:flex-start}
+.phone{margin:0;width:min(250px,100%);border-radius:34px;padding:9px;background:#0b0d12;box-shadow:0 30px 60px -20px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.08)}
+.phone img{width:100%;height:auto;aspect-ratio:1080/2280;object-fit:contain;border-radius:26px;display:block}
+@media (max-width:700px){ .phones{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px} .phone{flex:0 0 72%;scroll-snap-align:start} }
 @media (max-width:860px){ .app{grid-template-columns:1fr} }
 
 /* ---------- skills ---------- */
@@ -392,12 +396,12 @@ footer{border-top:1px solid var(--border);padding:56px 0 32px}
       <p class="label">Apps I've built</p>
       <h2 style="font-size:clamp(32px,4.6vw,50px);margin-bottom:18px">PaintQuote Kenya.</h2>
       <p class="lead">A painting quotation calculator that works on your phone. Enter the room sizes and get a clear quote, with a Free and a Pro plan.</p>
-      <div class="hero-actions" style="margin-top:28px"><a class="btn btn-primary" href="https://paintquotekenya.netlify.app" target="_blank" rel="noopener">Try the app →</a></div>
+      <div class="hero-actions" style="margin-top:28px"><a class="btn btn-primary" href="https://paintquote-kenya.vercel.app" target="_blank" rel="noopener">Try the app →</a></div>
     </div>
     <div class="phones" aria-label="PaintQuote Kenya screenshots">
-      <div class="phone"><img src="assets/img/paintquote-1.webp" alt="PaintQuote Kenya quote screen" loading="lazy" onerror="this.remove()">Screenshot 1</div>
-      <div class="phone"><img src="assets/img/paintquote-2.webp" alt="PaintQuote Kenya results screen" loading="lazy" onerror="this.remove()">Screenshot 2</div>
-      <div class="phone"><img src="assets/img/paintquote-3.webp" alt="PaintQuote Kenya settings screen" loading="lazy" onerror="this.remove()">Screenshot 3</div>
+      <figure class="phone"><img src="assets/img/paintquote-home.webp" alt="PaintQuote Kenya home screen showing quoted totals and quick actions" width="1080" height="2280" loading="lazy"></figure>
+      <figure class="phone"><img src="assets/img/paintquote-quote.webp" alt="PaintQuote Kenya new quotation form" width="1080" height="2280" loading="lazy"></figure>
+      <figure class="phone"><img src="assets/img/paintquote-profile.webp" alt="PaintQuote Kenya profile screen" width="1080" height="2280" loading="lazy"></figure>
     </div>
   </div>
 </section>
@@ -482,15 +486,6 @@ const SITE = {
   // Form delivery: leave '' to open your email app with the message filled in (works now).
   // Or paste a form service endpoint (e.g. Formspree) to deliver messages straight to your inbox.
   formEndpoint: '',
-  // Each product: name, description, price text, colour, kind. Price text is a placeholder until you set prices.
-  products: [
-    {name:'Classic tee', kind:'tee', color:'#0F52BA', price:'KSh —', desc:'Heavyweight cotton tee with the logo on the chest.'},
-    {name:'White tee', kind:'tee', color:'#F4F7FC', price:'KSh —', desc:'Clean white tee, logo in sapphire.'},
-    {name:'Hoodie', kind:'hoodie', color:'#0B1220', price:'KSh —', desc:'Fleece hoodie with the logo on the front.'},
-    {name:'Cap', kind:'cap', color:'#0F52BA', price:'KSh —', desc:'Structured cap with an embroidered logo.'},
-    {name:'Sticker pack', kind:'sticker', color:'#0F52BA', price:'KSh —', desc:'Weatherproof vinyl stickers.'},
-    {name:'Mug', kind:'mug', color:'#F4F7FC', price:'KSh —', desc:'Ceramic mug for everyday use.'}
-  ]
 };
 document.getElementById('yr').textContent = new Date().getFullYear();
 
@@ -506,6 +501,7 @@ function flip(){ setTheme(currentTheme()==='dark' ? 'light' : 'dark'); }
   const W = 86, TOP = 0, N = 11, SEG = 17, G = 0.55, ITER = 6, DAMP = 0.985;
   const line = document.getElementById('cordLine'), bob = document.getElementById('cordBob');
   const restX = W/2;
+  let tiltX = 0; // sideways pull from the phone's tilt (gyroscope)
   const pts = []; for(let i=0;i<N;i++) pts.push({x:restX, y:TOP+i*SEG, px:restX, py:TOP+i*SEG});
   let dragging = false, pointerId = null, bobRestY = TOP + (N-1)*SEG, pulled = false;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -515,7 +511,7 @@ function flip(){ setTheme(currentTheme()==='dark' ? 'light' : 'dark'); }
       for(let i=1;i<N;i++){
         const p = pts[i];
         const vx = (p.x-p.px)*DAMP, vy = (p.y-p.py)*DAMP;
-        p.px=p.x; p.py=p.y; p.x+=vx; p.y+=vy+G;
+        p.px=p.x; p.py=p.y; p.x+=vx+tiltX; p.y+=vy+G;
       }
       for(let k=0;k<ITER;k++){
         pts[0].x=restX; pts[0].y=TOP;
@@ -570,6 +566,25 @@ function flip(){ setTheme(currentTheme()==='dark' ? 'light' : 'dark'); }
   bob.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); flip(); const last=pts[N-1]; last.px = last.x - 14; } });
   bob.addEventListener('click', e => { if(!dragging && e.detail===0){ flip(); } });
 
+  // gyroscope: tilting the phone left/right swings the cord
+  function onOrient(e){
+    if(e.gamma==null) return;
+    tiltX = Math.max(-25, Math.min(25, e.gamma)) / 25 * 0.22;
+  }
+  let gyroOn = false;
+  async function enableGyro(){
+    if(gyroOn) return; gyroOn = true;
+    try{
+      if(typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function'){
+        const r = await DeviceOrientationEvent.requestPermission(); if(r !== 'granted') return;
+      }
+      window.addEventListener('deviceorientation', onOrient, {passive:true});
+    }catch(err){}
+  }
+  // Android starts straight away; iPhones need a tap first, so the first touch on the cord asks.
+  if(typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission !== 'function'){ enableGyro(); }
+  document.querySelector('.cord-wrap').addEventListener('pointerdown', enableGyro, {once:false});
+
   // start the cord hanging a bit
   pts[N-1].px = restX - 10; step();
   window.__cord = {pts, flip};
@@ -588,65 +603,7 @@ const spy = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting
 const rv = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); rv.unobserve(e.target); } }), {threshold:.12});
 document.querySelectorAll('.rv').forEach(el => rv.observe(el));
 
-/* ============ merch: 3D-style product renders that tilt with the mouse ============ */
-const LOGO = 'assets/img/logo-white.webp';
-function renderSVG(p){
-  const c = p.color, dark = ['#0B1220','#0F52BA'].includes(c);
-  const shade = (hex, amt) => { const n = parseInt(hex.slice(1),16); let r=(n>>16)+amt, g=((n>>8)&255)+amt, b=(n&255)+amt; r=Math.max(0,Math.min(255,r)); g=Math.max(0,Math.min(255,g)); b=Math.max(0,Math.min(255,b)); return '#'+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1); };
-  const hi = shade(c, 40), lo = shade(c, -60), id = p.kind + Math.random().toString(36).slice(2,7);
-  const defs = `<defs>
-    <linearGradient id="g${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${hi}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${lo}"/></linearGradient>
-    <radialGradient id="s${id}" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-  </defs>`;
-  const shadow = `<ellipse cx="100" cy="186" rx="70" ry="10" fill="url(#s${id})"/>`;
-  const fill = `url(#g${id})`, edge = dark ? 'rgba(255,255,255,.12)' : 'rgba(0,0,0,.14)';
-  let body = '';
-  if(p.kind==='tee'){
-    body = `<path d="M70 38 L40 52 L16 80 L34 96 L52 84 L52 176 Q100 186 148 176 L148 84 L166 96 L184 80 L160 52 L130 38 Q100 56 70 38 Z" fill="${fill}" stroke="${edge}"/>
-      <path d="M70 38 Q100 56 130 38" fill="none" stroke="${lo}" stroke-width="3"/>
-      <path d="M52 100 Q100 116 148 100" fill="none" stroke="${edge}" stroke-width="1.5" opacity=".6"/>`;
-  } else if(p.kind==='hoodie'){
-    body = `<path d="M74 34 Q100 22 126 34 L142 52 L172 86 L152 100 L142 84 L142 180 Q100 192 58 180 L58 84 L48 100 L28 86 L58 52 Z" fill="${fill}" stroke="${edge}"/>
-      <path d="M74 34 Q100 60 126 34" fill="none" stroke="${edge}" stroke-width="2"/>
-      <path d="M86 120 L114 120 L114 150 L86 150 Z" fill="none" stroke="${edge}" stroke-width="1.5"/>
-      <path d="M100 58 L100 120" stroke="${edge}" stroke-width="1" opacity=".5"/>`;
-  } else if(p.kind==='cap'){
-    body = `<path d="M46 118 Q46 52 100 48 Q154 52 154 118 Z" fill="${fill}" stroke="${edge}"/>
-      <path d="M36 118 Q100 136 164 118 Q158 132 100 138 Q42 132 36 118 Z" fill="${lo}" stroke="${edge}"/>
-      <path d="M100 48 L100 118" stroke="${edge}" stroke-width="1" opacity=".4"/>`;
-  } else if(p.kind==='sticker'){
-    body = `<g transform="rotate(-8 100 100)"><circle cx="100" cy="100" r="62" fill="#F4F7FC"/><circle cx="100" cy="100" r="56" fill="${fill}"/></g>
-      <g transform="rotate(12 140 60)"><rect x="118" y="30" width="48" height="48" rx="8" fill="#0B1220" stroke="#F4F7FC" stroke-width="3"/></g>`;
-    return `<svg viewBox="0 0 200 200" aria-hidden="true">${defs}${shadow}${body}</svg>`;
-  } else if(p.kind==='mug'){
-    body = `<path d="M50 56 L56 170 Q56 180 68 180 L132 180 Q144 180 144 170 L150 56 Z" fill="${fill}" stroke="${edge}"/>
-      <ellipse cx="100" cy="56" rx="50" ry="10" fill="${hi}" stroke="${edge}"/>
-      <path d="M150 74 Q178 78 178 108 Q178 138 148 140" fill="none" stroke="${c}" stroke-width="12" stroke-linecap="round"/>`;
-  }
-  return `<svg viewBox="0 0 200 200" aria-hidden="true">${defs}${shadow}${body}</svg>`;
-}
-const merchGrid = document.getElementById('merchGrid');
-merchGrid.innerHTML = SITE.products.map(p => `
-  <article class="prod rv">
-    <div class="stage" data-tilt>
-      <div class="render">${renderSVG(p)}</div>
-      <img class="render-logo" src="${['#F4F7FC','#ffffff'].includes(p.color) ? 'assets/img/logo-black.webp' : LOGO}" alt="" aria-hidden="true" style="left:35%;top:${p.kind==='cap'?'38%':p.kind==='mug'?'40%':'42%'}">
-    </div>
-    <h3>${p.name}</h3>
-    <p class="desc">${p.desc}</p>
-    <div class="row"><span class="price">${p.price}</span><a class="btn btn-primary" data-shop href="#" aria-disabled="true">Buy →</a></div>
-  </article>`).join('');
-document.querySelectorAll('.stage').forEach(st => {
-  const r = st.querySelector('.render'), lg = st.querySelector('.render-logo');
-  st.addEventListener('pointermove', e => {
-    const b = st.getBoundingClientRect(), x = (e.clientX-b.left)/b.width-.5, y = (e.clientY-b.top)/b.height-.5;
-    r.style.transform = `rotateX(${(-y*16).toFixed(2)}deg) rotateY(${(x*22).toFixed(2)}deg)`;
-    lg.style.transform = `translate(${(x*10).toFixed(1)}px,${(y*8).toFixed(1)}px) rotateX(${(-y*16).toFixed(2)}deg) rotateY(${(x*22).toFixed(2)}deg)`;
-  });
-  st.addEventListener('pointerleave', () => { r.style.transform=''; lg.style.transform=''; });
-});
-document.querySelectorAll('#merchGrid .rv').forEach(el => rv.observe(el));
-if(SITE.shopUrl){ document.querySelectorAll('[data-shop]').forEach(a => { a.href = SITE.shopUrl; a.target='_blank'; a.rel='noopener'; a.removeAttribute('aria-disabled'); }); document.getElementById('merchNote').textContent = 'Checkout is handled securely by Shopify.'; }
+/* ============ merch: built by the 3D module script below ============ */
 
 /* ============ services quote links prefill the form ============ */
 document.querySelectorAll('[data-svc]').forEach(a => a.addEventListener('click', () => {
@@ -691,6 +648,132 @@ document.querySelectorAll('[data-svc]').forEach(a => a.addEventListener('click',
     }
   });
 })();
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from './assets/js/jsm/loaders/GLTFLoader.js';
+
+const PRODUCTS = [
+  { name:'Black baseball cap',     file:'black-baseball-cap.glb',     desc:'Structured black cap with the logo on the front panel.',   logo:'white', at:{ y:.40, w:.42 } },
+  { name:'Black hoodie',           file:'black-hoodie.glb',           desc:'Fleece hoodie with the logo on the chest.',                logo:'white', at:{ y:.33, w:.34 } },
+  { name:'Trucker cap',            file:'blank-trucker-cap.glb',      desc:'White trucker cap with the logo on the front.',            logo:'black', at:{ y:.44, w:.48 } },
+  { name:'Bucket hat',             file:'blue-bucket-hat.glb',        desc:'Bucket hat with the logo on the front of the crown.',      logo:'white', at:{ y:.36, w:.36 } },
+  { name:'Long-sleeve tee',        file:'long-sleeve-t-shirt.glb',    desc:'Long-sleeve tee with the logo on the chest.',              logo:'black', at:{ y:.26, w:.38 } },
+  { name:'White crew-neck tee',    file:'white-crew-neck-t-shirt.glb',desc:'Classic white crew-neck tee with the logo on the chest.',  logo:'black', at:{ y:.25, w:.36 } },
+  { name:"Women's fitted tee",     file:'womens-fitted-t-shirt.glb',  desc:'Fitted tee with the logo on the chest.',                   logo:'black', at:{ y:.27, w:.34 } }
+];
+const LOGO_SRC = { white:'assets/img/logo-white.webp', black:'assets/img/logo-black.webp' };
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const loader = new GLTFLoader();
+const texLoader = new THREE.TextureLoader();
+const tex = {};
+function logoTexture(kind){
+  if(!tex[kind]){ tex[kind] = texLoader.load(LOGO_SRC[kind]); tex[kind].colorSpace = THREE.SRGBColorSpace; tex[kind].anisotropy = 4; }
+  return tex[kind];
+}
+
+// Put the logo on the front (+z) of the model, at the chosen height and width.
+function addLogo(root, p){
+  const box = new THREE.Box3().setFromObject(root);
+  const size = box.getSize(new THREE.Vector3());
+  const cx = (box.min.x + box.max.x) / 2;
+  const topY = box.max.y - p.at.y * size.y;
+  const ray = new THREE.Raycaster(new THREE.Vector3(cx, topY, box.max.z + 2), new THREE.Vector3(0, 0, -1));
+  const meshes = []; root.traverse(o => { if(o.isMesh) meshes.push(o); });
+  const hit = ray.intersectObjects(meshes, false)[0];
+  if(!hit) return;
+  const n = hit.face.normal.clone().transformDirection(hit.object.matrixWorld).normalize();
+  const lw = p.at.w * size.x, lh = lw / 2.18;           // logo is about 2.18 : 1
+  const plane = new THREE.Mesh(
+    new THREE.PlaneGeometry(lw, lh),
+    new THREE.MeshBasicMaterial({ map: logoTexture(p.logo), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })
+  );
+  plane.position.copy(hit.point).addScaledVector(n, 0.012);
+  plane.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), n);
+  plane.renderOrder = 2;
+  root.add(plane);
+}
+
+const viewers = [];
+function tick(){
+  for(const v of viewers){
+    if(!v.visible || !v.model) continue;
+    if(!reduce && !v.dragging) v.model.rotation.y += 0.005;
+    v.renderer.render(v.scene, v.cam);
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+function buildCard(p){
+  const card = document.createElement('article');
+  card.className = 'prod';
+  card.innerHTML = `
+    <div class="stage" role="img" aria-label="${p.name}. Drag to turn it.">
+      <span class="loading">Loading 3D model…</span>
+    </div>
+    <h3>${p.name}</h3>
+    <p class="desc">${p.desc}</p>
+    <div class="row"><span class="price">KSh —</span><a class="btn btn-primary" data-shop href="#" aria-disabled="true">Buy →</a></div>`;
+  return card;
+}
+
+const grid = document.getElementById('merchGrid');
+const byEl = new Map();
+PRODUCTS.forEach(p => {
+  const card = buildCard(p);
+  grid.appendChild(card);
+  const stage = card.querySelector('.stage');
+  const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.domElement.style.cssText = 'width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y';
+  stage.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x223344, 1.5));
+  const key = new THREE.DirectionalLight(0xffffff, 1.9); key.position.set(2, 3, 4); scene.add(key);
+  const fill = new THREE.DirectionalLight(0x9fc0ff, 0.7); fill.position.set(-3, 1, -2); scene.add(fill);
+  const cam = new THREE.PerspectiveCamera(30, 1, 0.01, 50);
+  cam.position.set(0, 0.2, 4.6); cam.lookAt(0, 0, 0);
+  const v = { p, card, stage, renderer, scene, cam, model:null, visible:false, started:false, dragging:false, lastX:0 };
+  function resize(){
+    const w = stage.clientWidth, h = stage.clientHeight;
+    if(!w || !h) return;
+    renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+  }
+  resize(); window.addEventListener('resize', resize);
+  stage.addEventListener('pointerdown', e => { v.dragging = true; v.lastX = e.clientX; renderer.domElement.style.cursor = 'grabbing'; renderer.domElement.setPointerCapture?.(e.pointerId); });
+  stage.addEventListener('pointermove', e => { if(v.dragging && v.model){ v.model.rotation.y += (e.clientX - v.lastX) * 0.01; v.lastX = e.clientX; } });
+  const stop = () => { v.dragging = false; renderer.domElement.style.cursor = 'grab'; };
+  stage.addEventListener('pointerup', stop); stage.addEventListener('pointercancel', stop);
+  viewers.push(v); byEl.set(card, v);
+});
+
+// load a model only when its card is about to be on screen
+const io = new IntersectionObserver(entries => entries.forEach(en => {
+  const v = byEl.get(en.target); if(!v) return;
+  v.visible = en.isIntersecting;
+  if(en.isIntersecting && !v.started){
+    v.started = true;
+    loader.load('assets/models/' + v.p.file, gltf => {
+      const root = gltf.scene;
+      addLogo(root, v.p);
+      const wrap = new THREE.Group(); wrap.add(root);
+      const b = new THREE.Box3().setFromObject(root), c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3());
+      root.position.sub(c);
+      wrap.scale.setScalar(2.1 / Math.max(s.x, s.y, s.z));
+      v.scene.add(wrap); v.model = wrap;
+      v.stage.querySelector('.loading')?.remove();
+    }, undefined, () => { const l = v.stage.querySelector('.loading'); if(l) l.textContent = 'Could not load this model.'; });
+  }
+}), { rootMargin:'300px 0px' });
+viewers.forEach(v => io.observe(v.card));
+
+// Shopify link, once you set SITE.shopUrl in the main script
+if(typeof SITE !== 'undefined' && SITE.shopUrl){
+  document.querySelectorAll('[data-shop]').forEach(a => { a.href = SITE.shopUrl; a.target = '_blank'; a.rel = 'noopener'; a.removeAttribute('aria-disabled'); });
+  document.getElementById('merchNote').textContent = 'Checkout is handled securely by Shopify.';
+}
 </script>
 </body>
 </html>
