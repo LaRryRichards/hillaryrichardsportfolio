@@ -2,7 +2,7 @@
 
 > Portfolio of Hillary Richards, a web and app developer based in Kenya. Main work: websites and applications. Also offers graphic design and branding, livestream production and video directing, and device screen repair.
 
-Site: https://hillaryrichardportfolio.netlify.app/
+Site: https://hillaryrichardsportfolio.vercel.app/
 Contact: hillaryrichard2865@gmail.com (email), WhatsApp via the site's contact section
 GitHub: https://github.com/LaRryRichards
 
