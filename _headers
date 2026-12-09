@@ -7,5 +7,5 @@
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
-/og-preview.png
+/og-card-2026.png
   Cache-Control: public, max-age=604800
